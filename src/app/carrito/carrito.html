@@ -1,0 +1,72 @@
+<div class="cabecera-carrito">
+  <h2 class="seccion">Productos del carrito</h2>
+
+  <div class="acciones-carrito">
+    <button class="boton vaciar" (click)="vaciarCarrito()">
+      <span class="luz"></span> VACIAR CARRITO
+    </button>
+    <button class="boton pedido" (click)="realizarPedido()">
+      <span class="luz"></span> REALIZAR PEDIDO
+    </button>
+  </div>
+</div>
+
+<div class="lista-carrito">
+  @for (pc of productosCarrito(); track pc.producto.id) {
+    <article class="item">
+      <div class="carrusel">
+        <img #foto src="server/imagenes/{{ pc.producto.id }}_1.jpg" [alt]="pc.producto.titulo" />
+
+        <button class="flecha izquierda" (click)="anterior(foto, pc.producto.id!)">‹</button>
+        <button class="flecha derecha" (click)="siguiente(foto, pc.producto.id!)">›</button>
+      </div>
+
+      <div class="info">
+        <h3 class="titulo-manga">{{ pc.producto.titulo }}</h3>
+        <p class="volumen">Vol. {{ pc.producto.volumen }}</p>
+
+        <div class="etiquetas">
+          <span class="etiqueta genero">{{ pc.producto.genero }}</span>
+          <span class="etiqueta idioma">{{ pc.producto.idioma }}</span>
+        </div>
+
+        <p class="dato"><span>Autor</span> {{ pc.producto.autor }}</p>
+        <p class="dato"><span>Editorial</span> {{ pc.producto.editorial }}</p>
+        <p class="dato"><span>Precio</span> {{ pc.producto.precio }} € / unidad</p>
+        <p class="dato">
+          <span>Stock</span>
+          @if (pc.producto.stock! > 0) {
+            <strong class="stock disponible">● {{ pc.producto.stock }} disponibles</strong>
+          } @else {
+            <strong class="stock agotado">● Agotado</strong>
+          }
+        </p>
+
+        <div class="controles">
+          <div class="cantidad">
+            <label for="cantidad-{{ pc.producto.id }}">Cant.</label>
+            <input
+              #inputCantidad
+              type="number"
+              id="cantidad-{{ pc.producto.id }}"
+              min="1"
+              value="{{ pc.cantidad }}"
+              (change)="cambiarCantidad(pc.producto.id, inputCantidad.valueAsNumber)"
+            />
+          </div>
+
+          <button class="boton borrar" (click)="borrarProducto(pc.producto.id!)">
+            <span class="luz"></span> BORRAR
+          </button>
+        </div>
+      </div>
+
+      <div class="total-item">
+        <span class="etiqueta-subtotal">Subtotal</span>
+        <span class="subtotal">{{ pc.producto.precio! * pc.cantidad }} €</span>
+      </div>
+    </article>
+  } @empty {
+    <p class="vacio">🛒 Tu carrito está vacío</p>
+  }
+</div>

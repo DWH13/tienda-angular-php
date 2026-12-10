@@ -1,0 +1,32 @@
+<a routerLink="/mangas" class="volver">‹ Volver al listado</a>
+
+<article class="detalle">
+    <div class="carrusel">
+        <img #foto src="server/imagenes/{{manga().id}}_1.jpg" [alt]="manga().titulo">
+        <button class="flecha izquierda" (click)="anterior(foto, manga().id)">‹</button>
+        <button class="flecha derecha" (click)="siguiente(foto, manga().id)">›</button>
+    </div>
+
+    <div class="info">
+        <h2 class="titulo-manga">{{manga().titulo}}</h2>
+        <p class="volumen">Vol. {{manga().volumen}}</p>
+
+        <div class="etiquetas">
+            <span class="etiqueta genero">{{manga().genero}}</span>
+            <span class="etiqueta idioma">{{manga().idioma}}</span>
+        </div>
+
+        <p class="dato"><span>Autor</span> {{manga().autor}}</p>
+        <p class="dato"><span>Editorial</span> {{manga().editorial}}</p>
+        <p class="dato">
+            <span>Stock</span>
+            @if (manga().stock! > 0) {
+                <strong class="disponible">● {{manga().stock}} disponibles</strong>
+            } @else {
+                <strong class="agotado">● Agotado</strong>
+            }
+        </p>
+
+        <span class="precio">{{manga().precio}} €</span>
+    </div>
+</article>

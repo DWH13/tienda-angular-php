@@ -1,0 +1,55 @@
+<h2 class="seccion">Listado de Mangas</h2>
+
+<div class="listado">
+    @for (m of mangas(); track m.id) {
+    <article class="tarjeta">
+        <div class="franjas"></div>
+
+        <div class="portada">
+            <div class="carrusel">
+                <img #foto src="server/imagenes/{{m.id}}_1.jpg">
+
+                <button class="flecha izquierda" (click)="anterior(foto, m.id!)">‹</button>
+                <button class="flecha derecha" (click)="siguiente(foto, m.id!)">›</button>
+            </div>
+        </div>
+
+        <div class="datos">
+            <h3 class="titulo-manga">{{m.titulo}}</h3>
+            <p class="volumen">Vol. {{m.volumen}}</p>
+
+            <div class="etiquetas">
+                <span class="etiqueta genero">{{m.genero}}</span>
+                <span class="etiqueta idioma">{{m.idioma}}</span>
+            </div>
+
+            <p class="dato"><span>Autor</span> {{m.autor}}</p>
+            <p class="dato"><span>Editorial</span> {{m.editorial}}</p>
+
+            <div class="pie">
+                <span class="precio">{{m.precio}} €</span>
+                @if (m.stock! > 0) {
+                <span class="stock disponible">● {{m.stock}} en stock</span>
+                } @else {
+                <span class="stock agotado">● Agotado</span>
+                }
+            </div>
+
+            <div class="compra">
+                <div class="cantidad">
+                    <label for="cantidad-{{m.id}}">Cant.</label>
+                    <input #cantidad type="number" id="cantidad-{{m.id}}" min="1" value="1">
+                </div>
+
+                <button class="boton carrito" (click)="agregarAlCarrito(m.id!, cantidad.valueAsNumber)">
+                    <span class="luz"></span> AÑADIR
+                </button>
+            </div>
+
+            <button class="boton detalles" (click)="verDetalles(m.id)">
+                <span class="luz"></span> VER DETALLES
+            </button>
+        </div>
+    </article>
+    }
+</div>

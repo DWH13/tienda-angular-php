@@ -1,0 +1,56 @@
+<h2 class="seccion">Finalizar pedido</h2>
+
+<div class="formulario">
+    <fieldset>
+        <legend>Datos de envío</legend>
+
+        <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" [(ngModel)]="pedidoUsuario.nombre_completo">
+        </div>
+        <div class="campo">
+            <label for="direccion">Dirección</label>
+            <input id="direccion" type="text" [(ngModel)]="pedidoUsuario.direccion">
+        </div>
+        <div class="fila">
+            <div class="campo">
+                <label for="cp">Código postal</label>
+                <input id="cp" type="text" maxlength="10" [(ngModel)]="pedidoUsuario.codigo_postal">
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" type="tel" maxlength="20" [(ngModel)]="pedidoUsuario.telefono">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Datos de pago</legend>
+
+        <div class="campo">
+            <label for="tipo">Tipo de tarjeta</label>
+            <select id="tipo" [(ngModel)]="pedidoUsuario.tipo_tarjeta">
+                <option value="Visa">Visa</option>
+                <option value="MasterCard">MasterCard</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="titular">Titular de la tarjeta</label>
+            <input id="titular" type="text" [(ngModel)]="pedidoUsuario.titular_tarjeta">
+        </div>
+        <div class="fila">
+            <div class="campo">
+                <label for="numero">Número de tarjeta</label>
+                <input id="numero" type="text" maxlength="19" [(ngModel)]="pedidoUsuario.numero_tarjeta">
+            </div>
+            <div class="campo corto">
+                <label for="caducidad">Caducidad</label>
+                <input id="caducidad" type="text" placeholder="MM/AA" maxlength="5" [(ngModel)]="pedidoUsuario.fecha_caducidad">
+            </div>
+        </div>
+    </fieldset>
+
+    <button class="boton pedido" (click)="registrarPedido()">
+        <span class="luz"></span> CONFIRMAR PEDIDO
+    </button>
+</div>

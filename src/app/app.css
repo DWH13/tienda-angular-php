@@ -1,0 +1,168 @@
+:host {
+  --azul: #1fa2e0;
+  --azul-oscuro: #1565c0;
+  --rosa: #ff8fc8;
+  --menta: #6fe0c8;
+  --blanco: #f7f9ff;
+  --noche: #2b2f6b;
+  --violeta: #7a6ad8;
+
+  display: block;
+  min-height: 100vh;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  color: #2b2f6b;
+  /* Cielo de atardecer */
+  background: linear-gradient(180deg, #1e2a78 0%, #5b5fc7 35%, #b59ae8 65%, #e8d9f5 100%) fixed;
+}
+
+/* ---------- FACHADA / LETRERO ---------- */
+.fachada {
+  background: var(--blanco);
+  box-shadow:
+    0 10px 30px rgba(31, 162, 224, 0.35),
+    0 0 60px rgba(255, 255, 255, 0.4);
+}
+
+.franja {
+  height: 16px;
+}
+
+.franja.azul {
+  background: var(--azul);
+}
+
+.franja.rosa {
+  height: 6px;
+  background: var(--rosa);
+}
+
+.franja.fina {
+  height: 10px;
+}
+
+.letrero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf6ff 100%);
+}
+
+.kana {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  letter-spacing: 8px;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(31, 162, 224, 0.45);
+}
+
+.nombre {
+  margin-top: 8px;
+  padding: 4px 18px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #fff;
+  background: var(--rosa);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* ---------- MENÚ (botones de máquina expendedora) ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px 16px;
+  background: rgba(43, 47, 107, 0.6);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--menta);
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--noche);
+  text-decoration: none;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe9f7 100%);
+  border: 2px solid #c5d3ea;
+  border-radius: 10px;
+  box-shadow:
+    0 4px 0 #9aa9c9,
+    0 6px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+/* Pilotito de luz del botón */
+.luz {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9aa9c9;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.boton:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d4f5ee 100%);
+}
+
+.boton:hover .luz,
+.boton.activo .luz {
+  background: var(--menta);
+  box-shadow: 0 0 10px var(--menta), 0 0 20px var(--menta);
+}
+
+.boton:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 #9aa9c9,
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.boton.activo {
+  border-color: var(--azul);
+}
+
+.boton.admin .luz {
+  background: #ffb347;
+}
+
+.boton.admin:hover .luz {
+  background: #ff9800;
+  box-shadow: 0 0 10px #ff9800, 0 0 20px #ff9800;
+}
+
+/* ---------- CONTENIDO (escaparate iluminado) ---------- */
+.contenido {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 28px;
+  background: rgba(247, 249, 255, 0.9);
+  border: 4px solid var(--blanco);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 40px rgba(111, 224, 200, 0.25),
+    0 0 40px rgba(255, 255, 255, 0.5),
+    0 20px 40px rgba(30, 42, 120, 0.4);
+  animation: encender 1.2s ease-out;
+}
+
+/* Efecto de luces del escaparate encendiéndose */
+@keyframes encender {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.8; }
+  30%  { opacity: 0.2; }
+  45%  { opacity: 1; }
+  55%  { opacity: 0.6; }
+  100% { opacity: 1; }
+}
